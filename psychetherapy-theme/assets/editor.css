@@ -1,0 +1,5 @@
+/* Gives the block editor the same fonts and colours as the site. */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Nunito+Sans:wght@400;600;700&display=swap");
+body { font-family: "Nunito Sans", system-ui, sans-serif; color: #5a4e52; font-size: 17px; line-height: 1.6; }
+h1, h2, h3, h4 { font-family: "Fraunces", Georgia, serif; font-weight: 600; color: #3b3035; }
+a { color: #8e4f55; }
