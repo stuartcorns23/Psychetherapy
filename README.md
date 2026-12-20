@@ -26,6 +26,10 @@ originals can be put back under *Customize › Psychetherapy details › Homepag
 - Lightweight: no jQuery or page builder needed for the theme itself; Google Fonts are the only external request.
 - Elementor pages keep working: pages built with Elementor render full width without a duplicate title.
 
+## Services
+
+Services live under *Services* in the WordPress admin (title, text, excerpt, featured image and a Session details box for price, length, where, payment and notes). Archive: `/services/`, single: `/services/{name}/`. On first activation the theme adds Counselling and Reiki Healing using the current site's wording. Once happy, redirect the old `/counselling/`, `/reiki-healing/` and `/my-services/` pages to the new URLs (e.g. with the Redirection plugin) and update the menu.
+
 ## Installing on the live site
 
 1. **Back up first** (SiteGround › Site Tools › Backups) and ideally try it on a SiteGround **staging** copy.

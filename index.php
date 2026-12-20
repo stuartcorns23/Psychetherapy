@@ -23,14 +23,16 @@ if ( is_home() && get_option( 'page_for_posts' ) ) {
 }
 ?>
 <main id="main">
-	<header class="pt-page-head">
-		<div class="pt-wrap">
-			<h1><?php echo wp_kses_post( $psychetherapy_title ); ?></h1>
-			<?php if ( $psychetherapy_intro ) : ?>
-				<p><?php echo esc_html( $psychetherapy_intro ); ?></p>
-			<?php endif; ?>
-		</div>
-	</header>
+	<?php
+	psychetherapy_page_hero(
+		array(
+			'eyebrow' => is_home() ? __( 'Articles & ideas', 'psychetherapy' ) : '',
+			'title'   => $psychetherapy_title,
+			'intro'   => $psychetherapy_intro,
+		)
+	);
+	?>
+	<div style="height:48px"></div>
 	<div class="pt-content">
 		<div class="pt-wrap">
 			<?php if ( have_posts() ) : ?>

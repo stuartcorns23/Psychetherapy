@@ -22,6 +22,11 @@ signature and the benefit icons (wp-content/uploads/2023-2025). Any that are mis
 
 == Changelog ==
 
+= 1.4.0 =
+* Services content type with archive (/services/) and single pages (/services/counselling/ etc.), session-detail fields, and Counselling and Reiki Healing added on activation from the current site's content.
+* Slim hero band on inner pages (contact, blog, services, standard pages).
+* Fix: tablet menu width rule no longer squeezes the desktop menu.
+
 = 1.3.0 =
 * New Contact page layout (page slug "contact"): call / WhatsApp / email tiles, built-in contact form with spam protection that emails the practice, opening hours, booking card and crisis support.
 * Desktop header no longer wraps onto several lines.

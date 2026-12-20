@@ -15,13 +15,16 @@ $psychetherapy_old      = psychetherapy_contact_old();
 $psychetherapy_back     = get_permalink();
 ?>
 <main id="main">
-	<header class="pt-page-head pt-contact-head">
-		<div class="pt-wrap">
-			<p class="pt-eyebrow"><?php esc_html_e( 'Get in touch', 'psychetherapy' ); ?></p>
-			<h1><?php the_title(); ?></h1>
-			<p class="pt-contact-head__intro"><?php echo esc_html( psychetherapy_opt( 'pt_contact_intro' ) ); ?></p>
-		</div>
-	</header>
+	<?php
+	psychetherapy_page_hero(
+		array(
+			'eyebrow' => __( 'Get in touch', 'psychetherapy' ),
+			'title'   => get_the_title(),
+			'intro'   => psychetherapy_opt( 'pt_contact_intro' ),
+			'class'   => 'pt-band--contact',
+		)
+	);
+	?>
 
 	<div class="pt-wrap">
 		<div class="pt-contact">

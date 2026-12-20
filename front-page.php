@@ -116,7 +116,7 @@ $psychetherapy_battrs   = psychetherapy_booking_attrs();
 					<?php if ( psychetherapy_opt( 'pt_package_note' ) ) : ?>
 						<p class="pt-card__note"><?php echo esc_html( psychetherapy_opt( 'pt_package_note' ) ); ?></p>
 					<?php endif; ?>
-					<a class="pt-card__link" href="<?php echo esc_url( psychetherapy_page_url( 'counselling' ) ); ?>"><?php esc_html_e( 'About counselling', 'psychetherapy' ); ?> <span aria-hidden="true">→</span></a>
+					<a class="pt-card__link" href="<?php echo esc_url( psychetherapy_service_url( 'counselling', 'counselling' ) ); ?>"><?php esc_html_e( 'About counselling', 'psychetherapy' ); ?> <span aria-hidden="true">→</span></a>
 				</article>
 				<article class="pt-card pt-card--sage">
 					<h3><?php esc_html_e( 'Reiki healing', 'psychetherapy' ); ?></h3>
@@ -125,7 +125,7 @@ $psychetherapy_battrs   = psychetherapy_booking_attrs();
 						<p class="pt-price">£<?php echo esc_html( psychetherapy_opt( 'pt_price_reiki' ) ); ?> <small><?php esc_html_e( 'per 45–60 minute session', 'psychetherapy' ); ?></small></p>
 					<?php endif; ?>
 					<p class="pt-card__note"><?php esc_html_e( 'Can be combined with counselling', 'psychetherapy' ); ?></p>
-					<a class="pt-card__link" href="<?php echo esc_url( psychetherapy_page_url( 'reiki-healing' ) ); ?>"><?php esc_html_e( 'About Reiki', 'psychetherapy' ); ?> <span aria-hidden="true">→</span></a>
+					<a class="pt-card__link" href="<?php echo esc_url( psychetherapy_service_url( 'reiki-healing', 'reiki-healing' ) ); ?>"><?php esc_html_e( 'About Reiki', 'psychetherapy' ); ?> <span aria-hidden="true">→</span></a>
 				</article>
 				<article class="pt-card pt-card--dark">
 					<h3><?php esc_html_e( 'Free consultation', 'psychetherapy' ); ?></h3>

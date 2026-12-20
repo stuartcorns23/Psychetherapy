@@ -129,6 +129,14 @@ function psychetherapy_menu_fallback() {
 	);
 	echo '<ul class="menu">';
 	foreach ( $items as $slug => $label ) {
+		if ( in_array( $slug, array( 'counselling', 'reiki-healing' ), true ) ) {
+			$service = get_page_by_path( $slug, OBJECT, 'pt_service' );
+			if ( $service && 'publish' === $service->post_status ) {
+				$current = is_single( $service->ID ) ? ' class="current-menu-item"' : '';
+				printf( '<li%s><a href="%s">%s</a></li>', $current, esc_url( get_permalink( $service ) ), esc_html( $label ) );
+				continue;
+			}
+		}
 		$page = get_page_by_path( $slug );
 		if ( ! $page && 'our-blog' === $slug && get_option( 'page_for_posts' ) ) {
 			$page = get_post( get_option( 'page_for_posts' ) );
@@ -306,5 +314,48 @@ function psychetherapy_benefits( $title, $items, $icons, $variant, $id ) {
 			</ul>
 		</div>
 	</section>
+	<?php
+}
+
+/**
+ * Slim hero band at the top of inner pages.
+ *
+ * @param array $args {
+ *     @type string   $title   Heading (required).
+ *     @type string   $intro   One line under the heading.
+ *     @type string   $eyebrow Small label above the heading.
+ *     @type callable $extra   Prints extra content (chips, buttons) under the intro.
+ *     @type string   $class   Extra class.
+ * }
+ */
+function psychetherapy_page_hero( $args ) {
+	$args = wp_parse_args(
+		$args,
+		array(
+			'title'   => '',
+			'intro'   => '',
+			'eyebrow' => '',
+			'extra'   => null,
+			'class'   => '',
+		)
+	);
+	$wash = psychetherapy_image_url( 'pt_hero_wash' );
+	?>
+	<header class="pt-band <?php echo esc_attr( $args['class'] ); ?>"<?php echo $wash ? ' style="--pt-wash:url(' . esc_url( $wash ) . ')"' : ''; ?>>
+		<div class="pt-wrap pt-band__inner">
+			<?php if ( $args['eyebrow'] ) : ?>
+				<p class="pt-eyebrow"><?php echo esc_html( $args['eyebrow'] ); ?></p>
+			<?php endif; ?>
+			<h1><?php echo wp_kses_post( $args['title'] ); ?></h1>
+			<?php if ( $args['intro'] ) : ?>
+				<p class="pt-band__intro"><?php echo esc_html( $args['intro'] ); ?></p>
+			<?php endif; ?>
+			<?php
+			if ( is_callable( $args['extra'] ) ) {
+				call_user_func( $args['extra'] );
+			}
+			?>
+		</div>
+	</header>
 	<?php
 }

@@ -17,11 +17,15 @@ get_header();
 		?>
 		<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
 			<?php if ( ! $psychetherapy_builder ) : ?>
-				<header class="pt-page-head">
-					<div class="pt-wrap"><div class="pt-prose">
-						<?php the_title( '<h1>', '</h1>' ); ?>
-					</div></div>
-				</header>
+				<?php
+				psychetherapy_page_hero(
+					array(
+						'title' => get_the_title(),
+						'intro' => has_excerpt() ? get_the_excerpt() : '',
+					)
+				);
+				?>
+				<div style="height:48px"></div>
 			<?php endif; ?>
 			<div class="pt-content">
 				<div class="<?php echo $psychetherapy_builder ? '' : 'pt-wrap'; ?>">
