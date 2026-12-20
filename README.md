@@ -2,7 +2,7 @@
 
 Refreshed WordPress theme for [psychetherapy.co.uk](https://psychetherapy.co.uk).
 
-- `psychetherapy-theme/`: the theme (classic PHP theme, no build step).
+- The repository root is the theme itself (classic PHP theme, no build step). Clone or download it into `wp-content/themes/psychetherapy/`.
 - Design mockup: see the project thread.
 
 ## Look and content
@@ -29,7 +29,7 @@ originals can be put back under *Customize › Psychetherapy details › Homepag
 ## Installing on the live site
 
 1. **Back up first** (SiteGround › Site Tools › Backups) and ideally try it on a SiteGround **staging** copy.
-2. Zip the `psychetherapy-theme` folder (or use the ready-made zip) and upload it in
+2. Download the repo as a zip (GitHub › Code › Download ZIP) or use the ready-made zip and upload it in
    *Appearance › Themes › Add New › Upload Theme*, then **Live Preview** before activating.
 3. If Elementor Pro **Theme Builder** header/footer templates exist (*Templates › Theme Builder*),
    turn off their display conditions, or they will replace the new header and footer.
