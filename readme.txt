@@ -22,6 +22,10 @@ signature and the benefit icons (wp-content/uploads/2023-2025). Any that are mis
 
 == Changelog ==
 
+= 1.3.0 =
+* New Contact page layout (page slug "contact"): call / WhatsApp / email tiles, built-in contact form with spam protection that emails the practice, opening hours, booking card and crisis support.
+* Desktop header no longer wraps onto several lines.
+
 = 1.2.0 =
 * Logo capped at 240px wide on desktop (180px on phones).
 * Slide-in menu from the right: full screen on phones, 50% wide on tablets in portrait, 33% in landscape.
