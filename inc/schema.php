@@ -90,7 +90,18 @@ function psychetherapy_schema() {
 		$data['makesOffer'] = $offers;
 	}
 
-	$same_as = array_values( array_filter( array( psychetherapy_opt( 'pt_facebook' ), psychetherapy_opt( 'pt_instagram' ) ) ) );
+	if ( function_exists( 'psychetherapy_plugin_opening_hours' ) ) {
+		$opening = psychetherapy_plugin_opening_hours();
+		if ( $opening ) {
+			$data['openingHoursSpecification'] = $opening;
+		}
+	}
+
+	$same_as = array( psychetherapy_opt( 'pt_facebook' ), psychetherapy_opt( 'pt_instagram' ) );
+	if ( get_theme_mod( 'pt_use_plugin_details', true ) && function_exists( 'bd_social_links' ) ) {
+		$same_as = array_merge( $same_as, array_values( bd_social_links() ) );
+	}
+	$same_as = array_values( array_unique( array_filter( $same_as ) ) );
 	if ( $same_as ) {
 		$data['sameAs'] = $same_as;
 	}

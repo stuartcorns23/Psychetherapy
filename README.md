@@ -32,7 +32,9 @@ Services live under *Services* in the WordPress admin (title, text, excerpt, fea
 
 ## Business details from plugins
 
-If Yoast SEO (*Settings › Site representation*: organisation phone and email, Facebook and other profiles) or Yoast Local SEO (address, phone, email) has a detail filled in, the theme uses it everywhere (header, footer, contact page, schema). Anything missing falls back to *Customizer › Psychetherapy details*. Untick *Use business details from my SEO plugin* there to ignore the plugins.
+The theme reads the **Business Details** plugin (stuartcorns23/WordpressPluginBusinessDetails) first: address, phone (or mobile if no phone), email, WhatsApp (from a UK mobile), opening hours (summarised, e.g. "Mon–Fri 9am–5pm · Sat 10am–2pm"), Facebook, Instagram and, when Google reviews are set up, the rating line. Its hours and all social profiles also go into the homepage schema, and the plugin's own schema is left off the homepage so Google doesn't see the business twice.
+
+Then, if Yoast SEO (*Settings › Site representation*: organisation phone and email, Facebook and other profiles) or Yoast Local SEO (address, phone, email) has a detail filled in, the theme uses it everywhere (header, footer, contact page, schema). Anything missing falls back to *Customizer › Psychetherapy details*. Untick *Use business details from my SEO plugin* there to ignore the plugins.
 
 ## FAQs
 

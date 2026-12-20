@@ -22,6 +22,9 @@ signature and the benefit icons (wp-content/uploads/2023-2025). Any that are mis
 
 == Changelog ==
 
+= 1.7.0 =
+* Reads business details from the Business Details plugin first: address, phone (or mobile), email, WhatsApp (from the mobile), opening hours, Facebook/Instagram and the Google rating line. Hours and all social profiles are added to the homepage schema, and the plugin's own schema is skipped on the homepage to avoid duplicates.
+
 = 1.6.0 =
 * Business details (phone, email, address, Facebook and Instagram) are read from Yoast SEO's Site representation settings and Yoast Local SEO when filled in there, with the Customizer as the fallback. Toggle under Customizer › Psychetherapy details › Location & contact.
 

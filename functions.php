@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PSYCHETHERAPY_VERSION', '1.6.0' );
+define( 'PSYCHETHERAPY_VERSION', '1.7.0' );
 
 require get_template_directory() . '/inc/customizer.php';
 require get_template_directory() . '/inc/business-details.php';
