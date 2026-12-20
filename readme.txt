@@ -22,6 +22,10 @@ signature and the benefit icons (wp-content/uploads/2023-2025). Any that are mis
 
 == Changelog ==
 
+= 1.2.0 =
+* Logo capped at 240px wide on desktop (180px on phones).
+* Slide-in menu from the right: full screen on phones, 50% wide on tablets in portrait, 33% in landscape.
+
 = 1.1.0 =
 * Brought back the original site's palette, logo, photos, icons, headline and copy.
 * "Benefits of counselling" and "Benefits of Reiki" bands, Meet Suki with signature.

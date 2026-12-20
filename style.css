@@ -3,7 +3,7 @@ Theme Name: Psychetherapy
 Theme URI: https://psychetherapy.co.uk/
 Author: Psychetherapy
 Description: A calm, accessible theme for Psychetherapy counselling and Reiki. Booking-first homepage, clear prices, local SEO schema and a site-wide crisis notice. Edit details under Appearance › Customize › Psychetherapy details.
-Version: 1.1.0
+Version: 1.2.0
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -128,12 +128,14 @@ p { margin: 0 0 1em; }
 	display: flex; align-items: center; justify-content: space-between;
 	gap: 16px; padding-top: 20px; padding-bottom: 20px;
 }
-.pt-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--pt-ink); }
+.pt-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--pt-ink); flex: 0 1 auto; min-width: 0; }
 .pt-brand:hover { color: var(--pt-ink); }
-.pt-brand .custom-logo, .pt-brand__logo { max-height: 56px; width: auto; }
-.pt-footer__logo { max-width: 220px; height: auto; }
+/* Logo never grows past 240px wide on desktop, 180px on phones. */
+.pt-brand .custom-logo, .pt-brand__logo { display: block; width: 100%; max-width: 240px; height: auto; max-height: 56px; object-fit: contain; object-position: left center; }
+.custom-logo-link { display: block; max-width: 240px; }
+.pt-footer__logo { max-width: 200px; height: auto; }
 .pt-brand__text { display: flex; flex-direction: column; line-height: 1.1; }
-.pt-brand__name { font-family: var(--pt-serif); font-size: 24px; font-weight: 600; }
+.pt-brand__name { font-family: var(--pt-serif); font-size: 24px; font-weight: 800; }
 .pt-brand__tag { font-size: 13px; color: var(--pt-muted); }
 
 .pt-nav { display: flex; align-items: center; gap: 28px; }
@@ -150,26 +152,61 @@ p { margin: 0 0 1em; }
 	flex-direction: column; gap: 0;
 }
 .pt-nav li:hover > .sub-menu, .pt-nav li:focus-within > .sub-menu { display: flex; }
+.pt-nav__head, .pt-nav-backdrop { display: none; }
 
-.pt-menu-toggle {
-	display: none; background: none; border: 2px solid var(--pt-ink); color: var(--pt-ink);
+.pt-menu-toggle, .pt-menu-close {
+	display: none; align-items: center; gap: 8px; background: none;
+	border: 2px solid var(--pt-ink); color: var(--pt-ink);
 	border-radius: 999px; min-height: 44px; padding: 8px 18px; font: 700 15px var(--pt-sans); cursor: pointer;
 }
+.pt-menu-toggle:hover, .pt-menu-close:hover { background: var(--pt-ink); color: var(--pt-white); }
 
-@media (max-width: 960px) {
-	.pt-menu-toggle { display: inline-flex; align-items: center; gap: 8px; }
-	.pt-nav {
-		display: none; position: absolute; top: 100%; left: 0; right: 0;
-		background: var(--pt-white); padding: 16px 24px 24px;
-		flex-direction: column; align-items: stretch; gap: 16px;
-		box-shadow: 0 16px 30px rgba(59, 48, 53, .12);
+/*
+ * Slide-in menu: phones (full screen), tablets in portrait (50%) and landscape (33%),
+ * and any narrow desktop window.
+ */
+@media (max-width: 1100px), (pointer: coarse) and (max-width: 1366px) {
+	.pt-menu-toggle { display: inline-flex; flex: 0 0 auto; }
+	.js .pt-nav {
+		position: fixed; top: 0; right: 0; bottom: 0; z-index: 1000;
+		width: 100%; height: 100vh; height: 100dvh;
+		background: var(--pt-white); padding: 20px 24px 32px;
+		flex-direction: column; align-items: stretch; gap: 20px;
+		overflow-y: auto; overscroll-behavior: contain;
+		box-shadow: -16px 0 40px rgba(52, 50, 51, .18);
+		transform: translateX(100%); visibility: hidden;
+		transition: transform .32s ease, visibility 0s linear .32s;
 	}
-	.pt-nav.is-open { display: flex; }
-	.pt-nav ul { flex-direction: column; gap: 0; }
-	.pt-nav a { padding: 12px 0; display: block; border-bottom: 1px solid var(--pt-sand); }
-	.pt-nav a.pt-btn { display: flex; margin-top: 8px; }
-	.pt-nav .sub-menu { display: flex; position: static; box-shadow: none; padding: 0 0 0 16px; }
-	.no-js .pt-nav { display: flex; position: static; box-shadow: none; }
+	.js .pt-nav.is-open { transform: none; visibility: visible; transition: transform .32s ease, visibility 0s; }
+	.js .pt-nav__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--pt-blush); }
+	.pt-nav__title { font-family: var(--pt-serif); font-weight: 800; font-size: 20px; color: var(--pt-ink); }
+	.js .pt-menu-close { display: inline-flex; }
+	.pt-nav ul { flex-direction: column; flex-wrap: nowrap; gap: 0; }
+	.pt-nav a { padding: 14px 0; display: block; font-size: 19px; border-bottom: 1px solid var(--pt-sand); }
+	.pt-nav a.pt-btn { display: flex; font-size: 17px; margin-top: 4px; }
+	.pt-nav .sub-menu { display: flex; position: static; box-shadow: none; padding: 0 0 0 16px; min-width: 0; }
+	.pt-nav .sub-menu a { font-size: 17px; }
+	.no-js .pt-menu-toggle { display: none; }
+	.no-js .pt-header__inner { flex-wrap: wrap; }
+	.no-js .pt-nav { flex-wrap: wrap; }
+
+	.js .pt-nav-backdrop {
+		display: block; position: fixed; inset: 0; z-index: 999;
+		background: rgba(52, 50, 51, .45); opacity: 0; visibility: hidden;
+		transition: opacity .32s ease, visibility 0s linear .32s;
+	}
+	.js .pt-nav-backdrop.is-open { opacity: 1; visibility: visible; transition: opacity .32s ease, visibility 0s; }
+	body.pt-menu-open { overflow: hidden; }
+}
+/* Tablets: portrait 50% of the screen, landscape 33%. */
+@media (min-width: 768px) and (max-width: 1366px) and (orientation: portrait) {
+	.js .pt-nav { width: 50%; min-width: 360px; }
+}
+@media (min-width: 768px) and (max-width: 1366px) and (min-height: 600px) and (orientation: landscape) {
+	.js .pt-nav { width: 33.333%; min-width: 340px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.js .pt-nav, .js .pt-nav.is-open, .js .pt-nav-backdrop, .js .pt-nav-backdrop.is-open { transition: none; }
 }
 
 /* Hero */
@@ -363,7 +400,7 @@ p { margin: 0 0 1em; }
 	.pt-quote { padding: 24px; }
 	.pt-page-head { padding: 32px 0 20px; }
 	.pt-topbar { font-size: 13px; }
-	.pt-brand .custom-logo, .pt-brand__logo { max-height: 44px; }
+	.pt-brand .custom-logo, .pt-brand__logo, .custom-logo-link { max-width: 180px; }
 	.pt-footer { padding-top: 40px; }
 	.pt-steps { gap: 24px; }
 	.pt-steps li::before { font-size: 34px; margin-bottom: 2px; }

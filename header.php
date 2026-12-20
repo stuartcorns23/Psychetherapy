@@ -33,7 +33,15 @@
 			<?php esc_html_e( 'Menu', 'psychetherapy' ); ?>
 		</button>
 
+		<div class="pt-nav-backdrop" data-pt-close hidden></div>
 		<nav id="pt-nav" class="pt-nav" aria-label="<?php esc_attr_e( 'Main', 'psychetherapy' ); ?>">
+			<div class="pt-nav__head">
+				<span class="pt-nav__title"><?php esc_html_e( 'Menu', 'psychetherapy' ); ?></span>
+				<button class="pt-menu-close" type="button" data-pt-close>
+					<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg>
+					<?php esc_html_e( 'Close', 'psychetherapy' ); ?>
+				</button>
+			</div>
 			<?php
 			wp_nav_menu(
 				array(
