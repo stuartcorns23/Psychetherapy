@@ -64,6 +64,12 @@ function psychetherapy_defaults() {
 function psychetherapy_opt( $key ) {
 	$defaults = psychetherapy_defaults();
 	$default  = isset( $defaults[ $key ] ) ? $defaults[ $key ] : '';
+	if ( function_exists( 'psychetherapy_plugin_value' ) ) {
+		$plugin = psychetherapy_plugin_value( $key );
+		if ( null !== $plugin ) {
+			return $plugin;
+		}
+	}
 	return get_theme_mod( $key, $default );
 }
 

@@ -22,6 +22,9 @@ signature and the benefit icons (wp-content/uploads/2023-2025). Any that are mis
 
 == Changelog ==
 
+= 1.6.0 =
+* Business details (phone, email, address, Facebook and Instagram) are read from Yoast SEO's Site representation settings and Yoast Local SEO when filled in there, with the Customizer as the fallback. Toggle under Customizer › Psychetherapy details › Location & contact.
+
 = 1.5.0 =
 * FAQs: editable questions under Dashboard › FAQs, grouped by topic, on a new FAQs page layout (topic links, accordions, FAQPage structured data) and under matching service pages. Starting questions are added once.
 * Theme updates now run their set-up automatically (fixes /services/ showing "page not found" after updating without re-activating).
