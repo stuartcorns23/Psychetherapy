@@ -5,6 +5,17 @@ Refreshed WordPress theme for [psychetherapy.co.uk](https://psychetherapy.co.uk)
 - `psychetherapy-theme/`: the theme (classic PHP theme, no build step).
 - Design mockup: see the project thread.
 
+## Look and content
+
+Keeps the current site's palette (charcoal `#4a3f41`, dusty pink `#cd9c9b`, footer `#343233`), logo, photos,
+benefit icons, headline ("Nurturing Minds & Healing Hearts"), Suki's introduction and signature, and the
+benefits of counselling / Reiki sections. Images are read from the site's existing media library, so nothing
+needs re-uploading. Copy, prices and the benefit lists are editable in the Customizer.
+
+Three Reiki benefit lines were softened to avoid medical claims (UK CAP Code): "Boosts the body's natural healing
+abilities", "Alleviates pain and discomfort" and "Strengthens the immune system and aids detoxification". The
+originals can be put back under *Customize › Psychetherapy details › Homepage*.
+
 ## What the theme adds
 
 - Booking-first homepage: free consultation call to action in the top bar, header, hero, service cards and closing band.

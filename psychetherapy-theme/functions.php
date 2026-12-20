@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PSYCHETHERAPY_VERSION', '1.0.0' );
+define( 'PSYCHETHERAPY_VERSION', '1.1.0' );
 
 require get_template_directory() . '/inc/customizer.php';
 require get_template_directory() . '/inc/template-tags.php';
@@ -46,12 +46,12 @@ function psychetherapy_setup() {
 	add_theme_support(
 		'editor-color-palette',
 		array(
-			array( 'name' => __( 'Plum', 'psychetherapy' ), 'slug' => 'plum', 'color' => '#3b3035' ),
-			array( 'name' => __( 'Rose', 'psychetherapy' ), 'slug' => 'rose', 'color' => '#8e4f55' ),
-			array( 'name' => __( 'Blush', 'psychetherapy' ), 'slug' => 'blush', 'color' => '#f3e2dc' ),
-			array( 'name' => __( 'Sand', 'psychetherapy' ), 'slug' => 'sand', 'color' => '#f6f0ec' ),
+			array( 'name' => __( 'Plum', 'psychetherapy' ), 'slug' => 'plum', 'color' => '#4a3f41' ),
+			array( 'name' => __( 'Rose', 'psychetherapy' ), 'slug' => 'rose', 'color' => '#8a5654' ),
+			array( 'name' => __( 'Dusty pink', 'psychetherapy' ), 'slug' => 'dusty-pink', 'color' => '#cd9c9b' ),
+			array( 'name' => __( 'Blush', 'psychetherapy' ), 'slug' => 'blush', 'color' => '#f4e6e4' ),
 			array( 'name' => __( 'Sage', 'psychetherapy' ), 'slug' => 'sage', 'color' => '#eef1ea' ),
-			array( 'name' => __( 'Cream', 'psychetherapy' ), 'slug' => 'cream', 'color' => '#fbf8f4' ),
+			array( 'name' => __( 'Charcoal', 'psychetherapy' ), 'slug' => 'charcoal', 'color' => '#343233' ),
 		)
 	);
 
@@ -80,7 +80,7 @@ add_action( 'after_setup_theme', 'psychetherapy_content_width', 0 );
 function psychetherapy_assets() {
 	wp_enqueue_style(
 		'psychetherapy-fonts',
-		'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Nunito+Sans:wght@400;600;700&display=swap',
+		'https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Nunito+Sans:wght@400;600;700&display=swap',
 		array(),
 		null
 	);

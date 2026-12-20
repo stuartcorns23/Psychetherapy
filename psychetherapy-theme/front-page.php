@@ -31,9 +31,12 @@ $psychetherapy_battrs   = psychetherapy_booking_attrs();
 				</p>
 				<h1 id="pt-hero-title"><?php echo esc_html( psychetherapy_opt( 'pt_hero_heading' ) ); ?></h1>
 				<p class="pt-hero__lead"><?php echo esc_html( psychetherapy_opt( 'pt_hero_lead' ) ); ?></p>
+				<?php if ( psychetherapy_opt( 'pt_hero_more' ) ) : ?>
+					<p class="pt-hero__more"><?php echo esc_html( psychetherapy_opt( 'pt_hero_more' ) ); ?></p>
+				<?php endif; ?>
 				<div class="pt-btn-row">
 					<a class="pt-btn pt-btn--primary" href="<?php echo $psychetherapy_book; // phpcs:ignore WordPress.Security.EscapeOutput ?>"<?php echo $psychetherapy_battrs; // phpcs:ignore WordPress.Security.EscapeOutput ?>><?php esc_html_e( 'Book your free consultation', 'psychetherapy' ); ?></a>
-					<a class="pt-btn pt-btn--outline" href="#services"><?php esc_html_e( 'See services & prices', 'psychetherapy' ); ?></a>
+					<a class="pt-btn pt-btn--outline" href="#services"><?php esc_html_e( 'Services & prices', 'psychetherapy' ); ?></a>
 				</div>
 				<ul class="pt-hero__trust">
 					<li><?php esc_html_e( 'NCPS accredited', 'psychetherapy' ); ?></li>
@@ -42,15 +45,65 @@ $psychetherapy_battrs   = psychetherapy_booking_attrs();
 				</ul>
 			</div>
 			<div class="pt-hero__media">
-				<?php psychetherapy_option_image( 'pt_hero_image', __( 'Suki Dosanjh, psychotherapist and Reiki practitioner', 'psychetherapy' ), 'pt-hero__placeholder' ); ?>
+				<?php $psychetherapy_wash = psychetherapy_image_url( 'pt_hero_wash' ); ?>
+				<div class="pt-hero__wash" aria-hidden="true"<?php echo $psychetherapy_wash ? ' style="background-image:url(' . esc_url( $psychetherapy_wash ) . ')"' : ''; ?>></div>
+				<?php psychetherapy_option_image( 'pt_hero_image', __( 'The calm, private therapy room at Psychetherapy', 'psychetherapy' ), 'pt-hero__placeholder', 'large', true ); ?>
 			</div>
 		</div>
 	</section>
 
+	<?php
+	psychetherapy_benefits(
+		__( 'Just a few benefits of counselling', 'psychetherapy' ),
+		psychetherapy_lines( 'pt_counselling_benefits' ),
+		array( '2025/03/emotions.svg', '2025/03/stress-management-1.svg', '2025/03/communication.png', '2025/03/depression.png', '2025/03/love-yourself.png', '2025/03/growth.png' ),
+		'',
+		'pt-counselling-benefits'
+	);
+	?>
+
+	<?php $psychetherapy_about_bg = psychetherapy_image_url( 'pt_hero_wash' ); ?>
+	<section class="pt-section pt-about" aria-labelledby="pt-about-title"<?php echo $psychetherapy_about_bg ? ' style="background-image:url(' . esc_url( $psychetherapy_about_bg ) . ')"' : ''; ?>>
+		<div class="pt-wrap pt-split">
+			<div class="pt-split__media">
+				<?php psychetherapy_option_image( 'pt_about_image', __( 'Suki Dosanjh, psychotherapist and Reiki healer', 'psychetherapy' ), 'pt-split__placeholder', 'medium_large' ); ?>
+			</div>
+			<div class="pt-split__copy">
+				<h2 id="pt-about-title"><?php esc_html_e( 'Meet Suki', 'psychetherapy' ); ?></h2>
+				<?php echo wp_kses_post( wpautop( esc_html( psychetherapy_opt( 'pt_about_text' ) ) ) ); ?>
+				<?php
+				$psychetherapy_sig = psychetherapy_opt( 'pt_show_signature' ) ? psychetherapy_image_url( 'pt_signature_image', 'medium' ) : '';
+				if ( $psychetherapy_sig ) {
+					printf( '<img class="pt-signature" src="%s" alt="%s" loading="lazy">', esc_url( $psychetherapy_sig ), esc_attr__( 'Suki Dosanjh’s signature', 'psychetherapy' ) );
+				}
+				?>
+				<p class="pt-credentials">
+					<?php
+					echo esc_html( psychetherapy_opt( 'pt_credentials' ) );
+					if ( $psychetherapy_ncps ) {
+						echo ' · ' . esc_html( sprintf( /* translators: %s: membership number */ __( 'NCPS member %s', 'psychetherapy' ), $psychetherapy_ncps ) );
+					}
+					?>
+				</p>
+				<a href="<?php echo esc_url( psychetherapy_page_url( 'about' ) ); ?>"><strong><?php esc_html_e( 'Read more about me', 'psychetherapy' ); ?></strong> <span aria-hidden="true">→</span></a>
+			</div>
+		</div>
+	</section>
+
+	<?php
+	psychetherapy_benefits(
+		__( 'The benefits of Reiki', 'psychetherapy' ),
+		psychetherapy_lines( 'pt_reiki_benefits' ),
+		array( '2025/03/mental-wellbeing.png', '2025/03/stress-management-1.svg', '2025/03/inner-peace.png', '2025/03/body-health.png', '2025/03/stress-management-1.svg', '2025/03/pain-discomfort.png', '2025/03/medical-treatment.png', '2025/03/inner-body.png', '2025/03/medices.png' ),
+		'pink',
+		'pt-reiki-benefits'
+	);
+	?>
+
 	<section class="pt-section pt-section--white" id="services" aria-labelledby="pt-services-title">
 		<div class="pt-wrap">
 			<div class="pt-section__intro">
-				<h2 id="pt-services-title"><?php esc_html_e( 'How I can help', 'psychetherapy' ); ?></h2>
+				<h2 id="pt-services-title"><?php esc_html_e( 'Our services & prices', 'psychetherapy' ); ?></h2>
 				<p><?php esc_html_e( 'Clear prices, no pressure. Every journey starts with a free chat to see if we’re a good fit.', 'psychetherapy' ); ?></p>
 			</div>
 			<div class="pt-cards">
@@ -85,7 +138,7 @@ $psychetherapy_battrs   = psychetherapy_booking_attrs();
 		</div>
 	</section>
 
-	<section class="pt-section" aria-labelledby="pt-steps-title">
+	<section class="pt-section pt-section--blush-soft" aria-labelledby="pt-steps-title">
 		<div class="pt-wrap">
 			<h2 id="pt-steps-title" class="pt-section__intro"><?php esc_html_e( 'What happens next', 'psychetherapy' ); ?></h2>
 			<ol class="pt-steps">
@@ -113,31 +166,10 @@ $psychetherapy_battrs   = psychetherapy_booking_attrs();
 		</div>
 	</section>
 
-	<section class="pt-section pt-section--blush" aria-labelledby="pt-about-title">
-		<div class="pt-wrap pt-split">
-			<div class="pt-split__media">
-				<?php psychetherapy_option_image( 'pt_about_image', __( 'Suki’s therapy room', 'psychetherapy' ), 'pt-split__placeholder', 'medium_large' ); ?>
-			</div>
-			<div class="pt-split__copy">
-				<h2 id="pt-about-title"><?php esc_html_e( 'Meet Suki', 'psychetherapy' ); ?></h2>
-				<p><?php echo esc_html( psychetherapy_opt( 'pt_about_text' ) ); ?></p>
-				<p class="pt-credentials">
-					<?php
-					echo esc_html( psychetherapy_opt( 'pt_credentials' ) );
-					if ( $psychetherapy_ncps ) {
-						echo ' · ' . esc_html( sprintf( /* translators: %s: membership number */ __( 'NCPS member %s', 'psychetherapy' ), $psychetherapy_ncps ) );
-					}
-					?>
-				</p>
-				<a href="<?php echo esc_url( psychetherapy_page_url( 'about' ) ); ?>"><strong><?php esc_html_e( 'Read my story', 'psychetherapy' ); ?></strong> <span aria-hidden="true">→</span></a>
-			</div>
-		</div>
-	</section>
-
-	<section class="pt-section" aria-labelledby="pt-reviews-title">
+	<section class="pt-section pt-section--sand" aria-labelledby="pt-reviews-title">
 		<div class="pt-wrap">
 			<div class="pt-reviews__head">
-				<h2 id="pt-reviews-title"><?php esc_html_e( 'What clients say', 'psychetherapy' ); ?></h2>
+				<h2 id="pt-reviews-title"><?php esc_html_e( 'What our clients say', 'psychetherapy' ); ?></h2>
 				<?php if ( psychetherapy_opt( 'pt_rating_text' ) ) : ?>
 					<p class="pt-reviews__rating"><?php echo esc_html( psychetherapy_opt( 'pt_rating_text' ) ); ?></p>
 				<?php endif; ?>
@@ -147,14 +179,17 @@ $psychetherapy_battrs   = psychetherapy_booking_attrs();
 			<?php else : ?>
 				<div class="pt-quotes">
 					<figure class="pt-quote">
+						<span class="pt-quote__stars" role="img" aria-label="<?php esc_attr_e( '5 out of 5 stars', 'psychetherapy' ); ?>">★★★★★</span>
 						<blockquote><?php esc_html_e( '“Professional, non-judgemental and great at listening. Today I feel 100% more confident and able to cope better.”', 'psychetherapy' ); ?></blockquote>
 						<figcaption><?php esc_html_e( 'Amy G. · Counselling', 'psychetherapy' ); ?></figcaption>
 					</figure>
 					<figure class="pt-quote">
+						<span class="pt-quote__stars" role="img" aria-label="<?php esc_attr_e( '5 out of 5 stars', 'psychetherapy' ); ?>">★★★★★</span>
 						<blockquote><?php esc_html_e( '“Suki offers a very calming and warm space. I felt safe and informed about what to expect.”', 'psychetherapy' ); ?></blockquote>
 						<figcaption><?php esc_html_e( 'Nikki P. · Reiki', 'psychetherapy' ); ?></figcaption>
 					</figure>
 					<figure class="pt-quote">
+						<span class="pt-quote__stars" role="img" aria-label="<?php esc_attr_e( '5 out of 5 stars', 'psychetherapy' ); ?>">★★★★★</span>
 						<blockquote><?php esc_html_e( '“A calm, caring and welcoming presence that immediately put me at ease. Highly recommend!”', 'psychetherapy' ); ?></blockquote>
 						<figcaption><?php esc_html_e( 'Kiren D. · Reiki', 'psychetherapy' ); ?></figcaption>
 					</figure>
@@ -176,7 +211,7 @@ $psychetherapy_battrs   = psychetherapy_booking_attrs();
 		<section class="pt-section pt-section--white" aria-labelledby="pt-blog-title">
 			<div class="pt-wrap">
 				<div class="pt-reviews__head">
-					<h2 id="pt-blog-title"><?php esc_html_e( 'From the blog', 'psychetherapy' ); ?></h2>
+					<h2 id="pt-blog-title"><?php esc_html_e( 'Our Blog', 'psychetherapy' ); ?></h2>
 					<?php if ( get_option( 'page_for_posts' ) ) : ?>
 						<a href="<?php echo esc_url( get_permalink( get_option( 'page_for_posts' ) ) ); ?>"><strong><?php esc_html_e( 'All articles', 'psychetherapy' ); ?></strong> <span aria-hidden="true">→</span></a>
 					<?php endif; ?>

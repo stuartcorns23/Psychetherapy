@@ -13,8 +13,16 @@ $psychetherapy_whatsapp = psychetherapy_opt( 'pt_whatsapp' );
 	<div class="pt-wrap">
 		<div class="pt-footer__grid">
 			<div>
-				<span class="pt-footer__brand"><?php bloginfo( 'name' ); ?></span>
-				<span><?php esc_html_e( 'Balance. Clarity. Transformation.', 'psychetherapy' ); ?></span>
+				<?php
+				$psychetherapy_imgs  = psychetherapy_default_images();
+				$psychetherapy_white = psychetherapy_upload_url( $psychetherapy_imgs['logo_white'] );
+				if ( $psychetherapy_white ) {
+					printf( '<img class="pt-footer__logo" src="%s" alt="%s" width="220" height="43">', esc_url( $psychetherapy_white ), esc_attr( get_bloginfo( 'name' ) ) );
+				} else {
+					echo '<span class="pt-footer__brand">' . esc_html( get_bloginfo( 'name' ) ) . '</span>';
+				}
+				?>
+				<span><?php esc_html_e( 'Balance. Clarity. Transformation. Your journey to inner peace starts here.', 'psychetherapy' ); ?></span>
 				<?php if ( psychetherapy_location_line( true ) ) : ?>
 					<span><?php echo esc_html( psychetherapy_location_line( true ) ); ?></span>
 				<?php endif; ?>
@@ -27,6 +35,20 @@ $psychetherapy_whatsapp = psychetherapy_opt( 'pt_whatsapp' );
 					<?php endif; ?>
 				</div>
 			</div>
+			<nav aria-label="<?php esc_attr_e( 'Quick links', 'psychetherapy' ); ?>">
+				<span class="pt-footer__title"><?php esc_html_e( 'Quick links', 'psychetherapy' ); ?></span>
+				<?php
+				wp_nav_menu(
+					array(
+						'theme_location' => 'footer',
+						'container'      => false,
+						'depth'          => 1,
+						'menu_class'     => 'pt-footer__links',
+						'fallback_cb'    => 'psychetherapy_footer_fallback',
+					)
+				);
+				?>
+			</nav>
 			<div>
 				<span class="pt-footer__title"><?php esc_html_e( 'Get in touch', 'psychetherapy' ); ?></span>
 				<?php if ( $psychetherapy_email ) : ?>
@@ -52,16 +74,6 @@ $psychetherapy_whatsapp = psychetherapy_opt( 'pt_whatsapp' );
 		</div>
 		<div class="pt-footer__bottom">
 			<span>&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?></span>
-			<?php
-			wp_nav_menu(
-				array(
-					'theme_location' => 'footer',
-					'container'      => false,
-					'depth'          => 1,
-					'fallback_cb'    => 'psychetherapy_footer_fallback',
-				)
-			);
-			?>
 		</div>
 	</div>
 </footer>

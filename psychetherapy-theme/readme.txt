@@ -14,7 +14,19 @@ A calm, accessible theme for Psychetherapy counselling and Reiki.
 3. Settings › Reading: homepage = a static page, posts page = "Our Blog".
 4. Pages built with Elementor keep their Elementor layout. The homepage is drawn by the theme.
 
+== Images ==
+
+Until you choose others in the Customizer, the theme uses the images already in your media library
+from the current site: logo, white footer logo, therapy room photo, watercolour wash, Suki's portrait,
+signature and the benefit icons (wp-content/uploads/2023-2025). Any that are missing are skipped.
+
 == Changelog ==
+
+= 1.1.0 =
+* Brought back the original site's palette, logo, photos, icons, headline and copy.
+* "Benefits of counselling" and "Benefits of Reiki" bands, Meet Suki with signature.
+* Phone layout tidied: photo first, full-width buttons, two-column benefit icons, tighter spacing.
+
 
 = 1.0.0 =
 * First release.

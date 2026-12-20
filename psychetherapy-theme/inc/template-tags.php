@@ -91,6 +91,17 @@ function psychetherapy_brand() {
 		the_custom_logo();
 		return;
 	}
+	$defaults = psychetherapy_default_images();
+	$logo     = psychetherapy_upload_url( $defaults['logo'] );
+	if ( $logo ) {
+		printf(
+			'<a class="pt-brand" href="%s" rel="home"><img class="pt-brand__logo" src="%s" alt="%s" width="288" height="56"></a>',
+			esc_url( home_url( '/' ) ),
+			esc_url( $logo ),
+			esc_attr( get_bloginfo( 'name' ) . ' – ' . get_bloginfo( 'description' ) )
+		);
+		return;
+	}
 	?>
 	<a class="pt-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
 		<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="#8e4f55" stroke-width="1.8" stroke-linecap="round"><path d="M20 10v22"/><path d="M20 16c-4-8-14-9-15-3s6 9 15 6"/><path d="M20 16c4-8 14-9 15-3s-6 9-15 6"/><path d="M20 22c-3 3-10 7-11 11 4 1 9-3 11-8"/><path d="M20 22c3 3 10 7 11 11-4 1-9-3-11-8"/></svg>
@@ -111,9 +122,9 @@ function psychetherapy_menu_fallback() {
 	$items = array(
 		'about'         => __( 'About', 'psychetherapy' ),
 		'counselling'   => __( 'Counselling', 'psychetherapy' ),
-		'reiki-healing' => __( 'Reiki', 'psychetherapy' ),
-		'faqs'          => __( 'FAQs', 'psychetherapy' ),
-		'our-blog'      => __( 'Blog', 'psychetherapy' ),
+		'reiki-healing' => __( 'Reiki Healing', 'psychetherapy' ),
+		'our-blog'      => __( 'Our Blog', 'psychetherapy' ),
+		'faqs'          => __( 'FAQ’s', 'psychetherapy' ),
 		'contact'       => __( 'Contact', 'psychetherapy' ),
 	);
 	echo '<ul class="menu">';
@@ -135,14 +146,23 @@ function psychetherapy_menu_fallback() {
  * Footer links fallback.
  */
 function psychetherapy_footer_fallback() {
-	echo '<ul>';
+	echo '<ul class="pt-footer__links">';
+	$links = array(
+		'about'         => __( 'About', 'psychetherapy' ),
+		'counselling'   => __( 'Counselling', 'psychetherapy' ),
+		'reiki-healing' => __( 'Reiki Healing', 'psychetherapy' ),
+		'faqs'          => __( 'FAQ’s', 'psychetherapy' ),
+		'contact'       => __( 'Contact', 'psychetherapy' ),
+	);
+	foreach ( $links as $slug => $label ) {
+		$page = get_page_by_path( $slug );
+		if ( $page ) {
+			printf( '<li><a href="%s">%s</a></li>', esc_url( get_permalink( $page ) ), esc_html( $label ) );
+		}
+	}
 	$privacy = get_privacy_policy_url();
 	if ( $privacy ) {
-		printf( '<li><a href="%s">%s</a></li>', esc_url( $privacy ), esc_html__( 'Privacy policy', 'psychetherapy' ) );
-	}
-	$faqs = get_page_by_path( 'faqs' );
-	if ( $faqs ) {
-		printf( '<li><a href="%s">%s</a></li>', esc_url( get_permalink( $faqs ) ), esc_html__( 'FAQs', 'psychetherapy' ) );
+		printf( '<li><a href="%s">%s</a></li>', esc_url( $privacy ), esc_html__( 'Privacy Policy', 'psychetherapy' ) );
 	}
 	echo '</ul>';
 }
@@ -173,18 +193,118 @@ function psychetherapy_cta_band() {
 }
 
 /**
- * Image from a Customizer media setting, or a soft placeholder.
+ * Images already in the Psychetherapy media library, used until another is chosen in the Customizer.
+ *
+ * @return array
+ */
+function psychetherapy_default_images() {
+	return array(
+		'pt_hero_image'      => '2024/01/20240103_131131-scaled-e1741094367662.jpg',
+		'pt_hero_wash'       => '2023/11/landscape-7283516_1280-e1741094973254.jpg',
+		'pt_about_image'     => '2025/03/s.dosanjh-e1742513451710.jpg',
+		'pt_signature_image' => '2025/03/s.dosanjh.png',
+		'logo'               => '2023/07/logo-1.png',
+		'logo_white'         => '2024/01/logo-white.png',
+	);
+}
+
+/**
+ * URL of a file in wp-content/uploads, only if it exists on this site.
+ *
+ * @param string $relative Path under uploads.
+ * @return string
+ */
+function psychetherapy_upload_url( $relative ) {
+	$uploads = wp_get_upload_dir();
+	if ( ! $relative || ! file_exists( trailingslashit( $uploads['basedir'] ) . $relative ) ) {
+		return '';
+	}
+	return trailingslashit( $uploads['baseurl'] ) . $relative;
+}
+
+/**
+ * URL for an image setting: the chosen attachment, else the original site's file.
+ *
+ * @param string $key  Option key.
+ * @param string $size Image size.
+ * @return string
+ */
+function psychetherapy_image_url( $key, $size = 'large' ) {
+	$id = (int) psychetherapy_opt( $key );
+	if ( $id ) {
+		$url = wp_get_attachment_image_url( $id, $size );
+		if ( $url ) {
+			return $url;
+		}
+	}
+	$defaults = psychetherapy_default_images();
+	return isset( $defaults[ $key ] ) ? psychetherapy_upload_url( $defaults[ $key ] ) : '';
+}
+
+/**
+ * Image from a Customizer media setting (or the original site's photo), or a soft placeholder.
  *
  * @param string $key   Option key.
  * @param string $alt   Alt text.
  * @param string $class Placeholder class.
  * @param string $size  Image size.
  */
-function psychetherapy_option_image( $key, $alt, $class, $size = 'large' ) {
+function psychetherapy_option_image( $key, $alt, $class, $size = 'large', $eager = false ) {
+	$load = $eager ? array( 'loading' => 'eager', 'fetchpriority' => 'high' ) : array();
 	$id = (int) psychetherapy_opt( $key );
-	if ( $id ) {
-		echo wp_get_attachment_image( $id, $size, false, array( 'alt' => $alt ) ); // phpcs:ignore WordPress.Security.EscapeOutput
+	if ( $id && wp_attachment_is_image( $id ) ) {
+		echo wp_get_attachment_image( $id, $size, false, array_merge( array( 'alt' => $alt ), $load ) ); // phpcs:ignore WordPress.Security.EscapeOutput
+		return;
+	}
+	$url = psychetherapy_image_url( $key, $size );
+	if ( $url ) {
+		printf( '<img src="%s" alt="%s" %s decoding="async">', esc_url( $url ), esc_attr( $alt ), $eager ? 'fetchpriority="high"' : 'loading="lazy"' );
 		return;
 	}
 	printf( '<div class="%s" role="img" aria-label="%s"></div>', esc_attr( $class ), esc_attr( $alt ) );
+}
+
+/**
+ * Benefit list items from a one-per-line Customizer field.
+ *
+ * @param string $key Option key.
+ * @return string[]
+ */
+function psychetherapy_lines( $key ) {
+	return array_values( array_filter( array_map( 'trim', preg_split( '/\r\n|\r|\n/', (string) psychetherapy_opt( $key ) ) ) ) );
+}
+
+/**
+ * Print a benefits band, using the original site's icons where they exist.
+ *
+ * @param string   $title   Heading.
+ * @param string[] $items   Benefit lines.
+ * @param string[] $icons   Icon paths under uploads, in order.
+ * @param string   $variant '' or 'pink'.
+ * @param string   $id      Heading id.
+ */
+function psychetherapy_benefits( $title, $items, $icons, $variant, $id ) {
+	if ( ! $items ) {
+		return;
+	}
+	?>
+	<section class="pt-benefits<?php echo $variant ? ' pt-benefits--' . esc_attr( $variant ) : ''; ?>" aria-labelledby="<?php echo esc_attr( $id ); ?>">
+		<div class="pt-wrap">
+			<h2 id="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $title ); ?></h2>
+			<ul class="pt-benefits__grid">
+				<?php foreach ( $items as $i => $item ) : ?>
+					<li>
+						<?php
+						$icon = isset( $icons[ $i ] ) ? psychetherapy_upload_url( $icons[ $i ] ) : '';
+						if ( $icon ) {
+							printf( '<img src="%s" alt="" width="56" height="56" loading="lazy" decoding="async">', esc_url( $icon ) );
+						}
+						?>
+						<span><?php echo esc_html( $item ); ?></span>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+		</div>
+	</section>
+	<?php
 }

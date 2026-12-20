@@ -29,12 +29,18 @@ function psychetherapy_defaults() {
 		'pt_hours'              => 'Mon–Fri, 9am–5pm',
 		'pt_booking_url'        => '',
 		'pt_topbar'             => 'Free 20-minute consultation by phone or video',
-		'pt_hero_heading'       => 'A calm, safe space to talk, heal and feel like yourself again',
-		'pt_hero_lead'          => 'I’m Suki Dosanjh, an accredited psychotherapist and Reiki practitioner. I help people through anxiety, grief, trauma and stress, at a pace that feels right for you.',
+		'pt_hero_heading'       => 'Nurturing Minds & Healing Hearts',
+		'pt_hero_lead'          => 'As a Reiki healer and counselling therapist, I provide a compassionate and supportive space for anyone seeking balance, clarity and emotional well-being.',
+		'pt_hero_more'          => 'Going through mental health difficulties can feel like a lonely journey, but it doesn’t have to be. Whether you’re navigating stress, anxiety, past traumas, grief, or simply seeking a deeper connection with yourself, my holistic approach brings together mind, body and spirit to guide you towards healing and inner peace.',
+		'pt_counselling_benefits' => "Gain a deeper understanding of yourself and your emotions\nDevelop coping strategies to manage stress, anxiety and depression\nImprove communication, relationships and boundary-setting\nReceive support to address past traumas and unresolved issues\nBuild confidence, resilience and adaptability\nEnhance problem-solving, decision-making and personal growth",
+		'pt_reiki_benefits'     => "Promotes deep relaxation and reduces stress\nSupports emotional balance and mental clarity\nEnhances overall well-being and inner peace\nEncourages rest and the body’s natural recovery\nReleases tension and helps energy flow\nHelps you feel more comfortable and at ease\nA gentle way to recharge and care for yourself\nEncourages spiritual growth and connection\nComplements traditional medical treatment",
+		'pt_show_signature'     => true,
 		'pt_hero_image'         => 0,
+		'pt_hero_wash'          => 0,
 		'pt_about_image'        => 0,
-		'pt_about_text'         => 'My own experience of anxiety, depression and grief led me to train in psychotherapy in 2020 and Reiki in 2022. I know how hard it can be to reach out, so I keep things warm, non-judgemental and at your pace.',
-		'pt_credentials'        => 'Prof. Dip. Psychotherapeutic Counselling (Level 5) · Cert. Hyp CS · Reiki Levels 1–3',
+		'pt_signature_image'    => 0,
+		'pt_about_text'         => "Hello, I’m Suki Dosanjh, a certified psychotherapist accredited by the National Counselling Psychotherapy Society and a dedicated Reiki healer.\n\nMy journey is driven by a passion for helping others find balance and well-being. I’m a caring and empathetic person who is always ready to lend a listening ear, and I firmly believe in the transformative power of positivity and the importance of nurturing a healthy mind.\n\nWhether you’re seeking therapeutic counselling or exploring the healing benefits of Reiki, I’m here to support you on your journey towards a healthier, more joyful life.",
+		'pt_credentials'        => 'Suki Dosanjh · Cert. Hyp CS, Prof. Dip Psy C · Reiki Levels 1–3',
 		'pt_ncps_number'        => '',
 		'pt_price_counselling'  => '45',
 		'pt_price_reiki'        => '35',
@@ -100,7 +106,11 @@ function psychetherapy_customize_register( $wp_customize ) {
 		'pt_package_note'      => array( 'pt_booking', __( 'Package note', 'psychetherapy' ), 'text', __( 'e.g. 3 sessions £125 · 6 sessions £240', 'psychetherapy' ) ),
 		'pt_hero_heading'      => array( 'pt_home', __( 'Hero heading', 'psychetherapy' ), 'textarea', '' ),
 		'pt_hero_lead'         => array( 'pt_home', __( 'Hero intro', 'psychetherapy' ), 'textarea', '' ),
-		'pt_about_text'        => array( 'pt_home', __( '“Meet Suki” text', 'psychetherapy' ), 'textarea', '' ),
+		'pt_hero_more'         => array( 'pt_home', __( 'Hero second paragraph', 'psychetherapy' ), 'textarea', '' ),
+		'pt_counselling_benefits' => array( 'pt_home', __( 'Benefits of counselling (one per line)', 'psychetherapy' ), 'textarea', '' ),
+		'pt_reiki_benefits'    => array( 'pt_home', __( 'Benefits of Reiki (one per line)', 'psychetherapy' ), 'textarea', __( 'Tip: avoid medical claims such as curing pain or boosting immunity; UK advertising rules are strict for complementary therapies.', 'psychetherapy' ) ),
+		'pt_about_text'        => array( 'pt_home', __( '“Meet Suki” text (blank line between paragraphs)', 'psychetherapy' ), 'textarea', '' ),
+		'pt_show_signature'    => array( 'pt_home', __( 'Show Suki’s signature', 'psychetherapy' ), 'checkbox', '' ),
 		'pt_credentials'       => array( 'pt_home', __( 'Qualifications line', 'psychetherapy' ), 'text', '' ),
 		'pt_ncps_number'       => array( 'pt_home', __( 'NCPS membership number', 'psychetherapy' ), 'text', '' ),
 		'pt_reviews_shortcode' => array( 'pt_social', __( 'Reviews shortcode (optional)', 'psychetherapy' ), 'text', __( 'Paste your Trustindex shortcode to show live Google reviews instead of the three quotes.', 'psychetherapy' ) ),
@@ -150,8 +160,10 @@ function psychetherapy_customize_register( $wp_customize ) {
 	}
 
 	$images = array(
-		'pt_hero_image'  => __( 'Hero photo (portrait works best)', 'psychetherapy' ),
-		'pt_about_image' => __( '“Meet Suki” photo (square works best)', 'psychetherapy' ),
+		'pt_hero_image'      => __( 'Hero photo (defaults to your therapy room photo)', 'psychetherapy' ),
+		'pt_hero_wash'       => __( 'Hero background wash (defaults to the watercolour)', 'psychetherapy' ),
+		'pt_about_image'     => __( '“Meet Suki” photo (defaults to your portrait)', 'psychetherapy' ),
+		'pt_signature_image' => __( 'Signature image', 'psychetherapy' ),
 	);
 	foreach ( $images as $key => $label ) {
 		$wp_customize->add_setting( $key, array( 'default' => 0, 'sanitize_callback' => 'absint' ) );
