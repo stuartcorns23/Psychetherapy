@@ -215,6 +215,55 @@ function psychetherapy_services_activate() {
 add_action( 'after_switch_theme', 'psychetherapy_services_activate' );
 
 /**
+ * Run the set-up again when the theme is updated in place (e.g. by git pull or
+ * uploading a new version), because WordPress only fires after_switch_theme on activation.
+ */
+function psychetherapy_maybe_upgrade() {
+	if ( get_option( 'psychetherapy_version' ) === PSYCHETHERAPY_VERSION ) {
+		return;
+	}
+	psychetherapy_services_activate();
+	if ( function_exists( 'psychetherapy_faqs_seed' ) ) {
+		psychetherapy_faqs_seed();
+	}
+	flush_rewrite_rules( false );
+	update_option( 'psychetherapy_version', PSYCHETHERAPY_VERSION );
+}
+add_action( 'init', 'psychetherapy_maybe_upgrade', 99 );
+
+/**
+ * Send the old Elementor service pages to the new Services pages (301), if switched on.
+ */
+function psychetherapy_service_redirects() {
+	if ( ! psychetherapy_opt( 'pt_service_redirects' ) || ! is_page() ) {
+		return;
+	}
+	$map = array(
+		'my-services'   => '',
+		'our-services'  => '',
+		'counselling'   => 'counselling',
+		'reiki-healing' => 'reiki-healing',
+	);
+	foreach ( $map as $page_slug => $service_slug ) {
+		if ( ! is_page( $page_slug ) ) {
+			continue;
+		}
+		if ( '' === $service_slug ) {
+			$has = get_posts( array( 'post_type' => 'pt_service', 'numberposts' => 1, 'fields' => 'ids' ) );
+			$url = $has ? get_post_type_archive_link( 'pt_service' ) : '';
+		} else {
+			$service = get_page_by_path( $service_slug, OBJECT, 'pt_service' );
+			$url     = ( $service && 'publish' === $service->post_status ) ? get_permalink( $service ) : '';
+		}
+		if ( $url ) {
+			wp_safe_redirect( $url, 301 );
+			exit;
+		}
+	}
+}
+add_action( 'template_redirect', 'psychetherapy_service_redirects' );
+
+/**
  * Starting content, taken from the current Counselling and Reiki Healing pages.
  *
  * @return array

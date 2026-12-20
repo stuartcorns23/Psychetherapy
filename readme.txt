@@ -22,6 +22,11 @@ signature and the benefit icons (wp-content/uploads/2023-2025). Any that are mis
 
 == Changelog ==
 
+= 1.5.0 =
+* FAQs: editable questions under Dashboard › FAQs, grouped by topic, on a new FAQs page layout (topic links, accordions, FAQPage structured data) and under matching service pages. Starting questions are added once.
+* Theme updates now run their set-up automatically (fixes /services/ showing "page not found" after updating without re-activating).
+* Old Our Services, Counselling and Reiki Healing pages redirect (301) to the new Services pages; switch off under Customizer › Psychetherapy details › Booking & prices.
+
 = 1.4.0 =
 * Services content type with archive (/services/) and single pages (/services/counselling/ etc.), session-detail fields, and Counselling and Reiki Healing added on activation from the current site's content.
 * Slim hero band on inner pages (contact, blog, services, standard pages).

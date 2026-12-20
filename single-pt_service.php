@@ -56,6 +56,19 @@ while ( have_posts() ) :
 				<div class="pt-prose pt-service__content">
 					<?php the_content(); ?>
 				</div>
+				<?php
+				$psychetherapy_faqs = function_exists( 'psychetherapy_get_faqs' ) ? psychetherapy_get_faqs( get_post_field( 'post_name', $psychetherapy_id ), 6 ) : array();
+				if ( $psychetherapy_faqs ) :
+					?>
+					<section class="pt-service-faqs" aria-labelledby="pt-service-faqs-title">
+						<h2 id="pt-service-faqs-title"><?php esc_html_e( 'Common questions', 'psychetherapy' ); ?></h2>
+						<?php psychetherapy_faq_list( $psychetherapy_faqs ); ?>
+						<?php $psychetherapy_faq_page = get_page_by_path( 'faqs' ); ?>
+						<?php if ( $psychetherapy_faq_page ) : ?>
+							<p class="pt-service-faqs__more"><a href="<?php echo esc_url( get_permalink( $psychetherapy_faq_page ) ); ?>"><strong><?php esc_html_e( 'See all FAQs', 'psychetherapy' ); ?></strong> <span aria-hidden="true">→</span></a></p>
+						<?php endif; ?>
+					</section>
+				<?php endif; ?>
 			</article>
 
 			<aside class="pt-service__aside" id="pt-details" aria-label="<?php esc_attr_e( 'Session details', 'psychetherapy' ); ?>">

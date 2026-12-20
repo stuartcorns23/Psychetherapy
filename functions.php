@@ -9,13 +9,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PSYCHETHERAPY_VERSION', '1.4.0' );
+define( 'PSYCHETHERAPY_VERSION', '1.5.0' );
 
 require get_template_directory() . '/inc/customizer.php';
 require get_template_directory() . '/inc/template-tags.php';
 require get_template_directory() . '/inc/schema.php';
 require get_template_directory() . '/inc/contact.php';
 require get_template_directory() . '/inc/services.php';
+require get_template_directory() . '/inc/faqs.php';
 
 /**
  * Theme setup.

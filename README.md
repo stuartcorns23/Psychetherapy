@@ -28,7 +28,11 @@ originals can be put back under *Customize › Psychetherapy details › Homepag
 
 ## Services
 
-Services live under *Services* in the WordPress admin (title, text, excerpt, featured image and a Session details box for price, length, where, payment and notes). Archive: `/services/`, single: `/services/{name}/`. On first activation the theme adds Counselling and Reiki Healing using the current site's wording. Once happy, redirect the old `/counselling/`, `/reiki-healing/` and `/my-services/` pages to the new URLs (e.g. with the Redirection plugin) and update the menu.
+Services live under *Services* in the WordPress admin (title, text, excerpt, featured image and a Session details box for price, length, where, payment and notes). Archive: `/services/`, single: `/services/{name}/`. On first activation the theme adds Counselling and Reiki Healing using the current site's wording. The theme 301-redirects the old `/my-services/`, `/counselling/` and `/reiki-healing/` pages to the new URLs (turn off in Customizer › Psychetherapy details › Booking & prices). Set-up also re-runs automatically whenever the theme version changes, so a `git pull` is enough.
+
+## FAQs
+
+Questions live under *FAQs* in the admin: the title is the question, the content is the answer, *Order* sets the position and *Topics* group them. The page with slug `faqs` (or any page using the *FAQs* template) lists every topic as accordions with FAQPage structured data. A topic whose slug matches a service (`counselling`, `reiki-healing`) also shows its questions on that service page.
 
 ## Installing on the live site
 
